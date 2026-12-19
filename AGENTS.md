@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application architecture
+- Keep the public redesign on TanStack Start; existing dmrx account, purchase and operational services remain external links to the live website so the visual redesign does not alter their logic.
+- Keep service catalogue data and filtering in client-safe shared modules outside route files so the home and catalogue stay consistent.
