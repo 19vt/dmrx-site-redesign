@@ -1,0 +1,429 @@
+{
+  "docs": {
+    "title": "Documentation",
+    "intro": [
+      "<p>The site and the Discord panel are two views of one system. Anything you learn here applies there, and the other way round.</p>"
+    ],
+    "sections": [
+      {
+        "id": "start",
+        "title": "Getting started",
+        "blocks": [
+          "<p>Browsing needs no account: the catalogue, guides, live stock and reviews are public. An account is needed to run a module, because a run owns a cooldown and writes a delivery.</p>",
+          "<ol>\n<li>Sign up with Discord (Google works, but verification does not).</li>\n<li>Pick a username and a password of at least ten characters.</li>\n<li>Enter the six-digit code the bot DMs you.</li>\n<li>You land on <a href=\"https://dmrx.lol/account\">/account</a> with the free tier.</li>\n</ol>",
+          "<p>Next time you can log in with the password instead of OAuth — the account is the same one either way.</p>"
+        ]
+      },
+      {
+        "id": "runs",
+        "title": "Runs and cooldowns",
+        "blocks": [
+          "<p>A run takes a ready account from the module's batch and hands it to you. The gates are checked in this order, and a refusal writes nothing:</p>",
+          "<ul>\n<li><b>Session.</b> You must be signed in and verified.</li>\n<li><b>Tier.</b> Premium modules need an active premium tier.</li>\n<li><b>Cooldown.</b> One run per module per cooldown window. Premium uses the short clock; free uses the long one.</li>\n<li><b>Stock.</b> The batch must have a ready account to serve.</li>\n</ul>",
+          "<p>Because refusals happen before any write, a failed run never costs you a cooldown. Deliveries stay under <a href=\"https://dmrx.lol/account#deliveries\">Account → Deliveries</a>; the payload is exactly what the generator printed.</p>"
+        ]
+      },
+      {
+        "id": "stock",
+        "title": "Stock",
+        "blocks": [
+          "<p>Each module has a target batch size. Accounts enter the batch as they are generated and become servable once they pass the module's checks.</p>",
+          "<ul>\n<li><b>Ready</b> — verified and servable.</li>\n<li><b>Restocking</b> — a new batch is being prepared.</li>\n<li><b>Empty</b> — nothing in the batch; a restock is due.</li>\n</ul>",
+          "<p><a href=\"https://dmrx.lol/status\">Live stock</a> shows the counts per module. Numbers come from the same store the panel restocks.</p>"
+        ]
+      },
+      {
+        "id": "tiers",
+        "title": "Tiers",
+        "blocks": [
+          "<p>Nothing auto-renews. A tier is attached to your Discord id, so buying with a different Discord account does not carry over. <a href=\"https://dmrx.lol/buy\">/buy</a> is the live price list; if a number here ever disagrees, the checkout page wins.</p>"
+        ]
+      },
+      {
+        "id": "verify",
+        "title": "Verification",
+        "blocks": [
+          "<p>Verification grants the Verified role in the server and records the device and IP you used. The record is yours to read on <a href=\"https://dmrx.lol/verify\">/verify</a>; it exists so a hijacked account can be spotted, and it is what an operator checks in a dispute.</p>",
+          "<p>Use <b>Add DMRX to my account</b> to install the app on your own Discord account. Then the app stays with you across servers, and the verification role can be re-granted without another browser round trip.</p>"
+        ]
+      },
+      {
+        "id": "mail",
+        "title": "Mail and the API",
+        "blocks": [
+          "<p>Inboxes live on <code>@dmrx.lol</code> and are created from <a href=\"https://dmrx.lol/mail\">/mail</a>. Messages arrive through the Cloudflare Email Worker into the same SQLite table the panel reads, which is why a mail created for a module is readable in both places.</p>",
+          "<p>The machine API needs a key, generated under Mail → API key. Rotating a key invalidates the old one immediately and the new one is shown once.</p>",
+          "<p>Read endpoints the site itself uses. Public reads are cached for 20 seconds and answer <code>304</code> when the body has not changed, so a polling page costs one header rather than one payload:</p>",
+          "<p><code>/api/meta</code> is the one to use from a client: it answers with the four public feeds under a single ETag. <code>GET /api</code> lists every endpoint and whether it needs a session.</p>"
+        ]
+      },
+      {
+        "id": "discord",
+        "title": "Discord commands",
+        "blocks": [
+          "<ul>\n<li><code>,panel</code> — the module panel with buttons.</li>\n<li><code>,vouch</code> — post a vouch; it appears on the site immediately.</li>\n<li><code>,setup</code> — operator only; builds or repairs the server layout.</li>\n</ul>"
+        ]
+      },
+      {
+        "id": "limits",
+        "title": "Limits and fair use",
+        "blocks": [
+          "<p>Rate limits are per account and per address, and they are generous enough that a normal member never meets them. They exist to stop scripted abuse of the run endpoint. Being blocked for a few minutes means you hit a limit, not that you were banned.</p>",
+          "<p>Sharing an account, reselling deliveries or automating runs against the API are grounds for removal. Delivery payloads are personal; treat them that way.</p>"
+        ]
+      }
+    ]
+  },
+  "terms": {
+    "title": "Terms of service",
+    "intro": ["<p>Last updated December 2026. Using DMRX means agreeing to these terms.</p>"],
+    "sections": [
+      {
+        "id": "about",
+        "title": "1. About us",
+        "blocks": [
+          "<p>DMRX is an independent membership service that runs generator modules, a verification gate and mail inboxes for its community. It is operated by an individual, not a company (\"we\", \"us\"). You can reach us at <a href=\"mailto:support@dmrx.lol\"><span>support@dmrx.lol</span></a> or through a ticket in the <a href=\"https://discord.gg/dmrx\">Discord</a>.</p>"
+        ]
+      },
+      {
+        "id": "accept",
+        "title": "2. Acceptance of these terms",
+        "blocks": [
+          "<p>By using the DMRX website, Discord server, bots, panels or any related service (together, the \"Service\"), you agree to these Terms of Service. If you do not agree, do not use the Service. These terms apply to every visitor, member and buyer.</p>"
+        ]
+      },
+      {
+        "id": "service",
+        "title": "3. What we provide",
+        "blocks": [
+          "<p>DMRX is a membership service. A paid tier unlocks modules — automated tools that generate accounts, inboxes and codes and surface food, drink and retail deals — plus live stock, cooldown tracking, an account dashboard, a private mail service, a verification gate and orderer tools.</p>",
+          "<p>Modules depend on third-party websites that we do not own or control. Availability, success rates and eligibility can change at any time. Nothing on the site promises that a brand will accept a generated account, that a code will still work, or that a module will be stocked when you want it.</p>",
+          "<p>DMRX is not affiliated with, endorsed by or partnered with any restaurant, retailer, delivery platform or brand mentioned in the Service. All trademarks belong to their owners.</p>"
+        ]
+      },
+      {
+        "id": "eligibility",
+        "title": "4. Eligibility",
+        "blocks": [
+          "<p>You must be at least 13 years old, or the minimum legal age in your jurisdiction, and legally able to enter this agreement. You must not be barred from using the Service under any applicable law. If you are under 18, you confirm you have permission from a parent or guardian to make any purchase.</p>"
+        ]
+      },
+      {
+        "id": "accounts",
+        "title": "5. Accounts and verification",
+        "blocks": [
+          "<p>You sign in with Discord. One account per person; do not share it, sell it or run it for someone else. You are responsible for everything done under your account.</p>",
+          "<p>Verification grants the member role and records a device record — IP address, user agent and derived device details — so that an alt cannot ride a real account. That record is visible to you on the verification page and to staff in a dispute. Verification also stores your Discord authorisation (the <code>guilds.join</code> scope) so that, if this server is ever lost, staff can add verified members to a backup server. You can revoke it at any time in Discord under Authorized Apps; once revoked you can no longer be pulled.</p>",
+          "<p>We may suspend or close an account for abuse, for sharing access, for evading cooldowns, tiers or rate limits, or for attempting to bypass the verification gate.</p>"
+        ]
+      },
+      {
+        "id": "membership",
+        "title": "6. Membership and payment",
+        "blocks": [
+          "<ul>\n<li><strong>Standard</strong> — free. Free modules on the long clock. Some features require representing the server or holding the member role.</li>\n<li><strong>Pro</strong> — £4.99 for 30 days. Every module, shorter cooldowns, priority restock and the orderer tools.</li>\n<li><strong>Elite</strong> — £7.99 for 30 days. Pro plus custom site themes and the shortest clock.</li>\n</ul>",
+          "<p>Every purchase is a one-off transaction for a fixed period. <strong>Nothing renews automatically.</strong> When the period ends the account drops to Standard on its own and you are not charged again unless you buy again. Prices shown at <a href=\"https://dmrx.lol/buy\">/buy</a> are the live prices; if these terms ever disagree with checkout, checkout wins.</p>",
+          "<p>Payments are processed by Stripe or NowPayments. We never see or store your card details. Access is tied to the Discord account used at purchase and cannot be transferred, resold or shared. Referral discounts are applied at checkout and cannot be exchanged for cash.</p>"
+        ]
+      },
+      {
+        "id": "stock",
+        "title": "7. Stock, cooldowns and ageing",
+        "blocks": [
+          "<p>Stock is finite. Accounts enter a batch when generated and become usable after the module's age requirement. A module can be out of stock, restocking, or slower for your tier. Cooldowns are per member and per module; premium tiers use a shorter clock.</p>",
+          "<p>Batches can be cleared, held or restocked without notice. A failed run never burns your cooldown; a successful run always does. Refusing to run because stock or tier is missing is not a fault in the Service.</p>"
+        ]
+      },
+      {
+        "id": "use",
+        "title": "8. Acceptable use",
+        "blocks": [
+          "<p>The following are prohibited and can lead to removal without refund:</p>",
+          "<ul>\n<li>Reselling, redistributing, leaking or sharing access, modules, methods or generated stock.</li>\n<li>Sharing paid content with non-members, or running a module for someone else.</li>\n<li>Impersonating members, staff or brands.</li>\n<li>Using the Service for anything unlawful, or posting illegal content.</li>\n<li>Attacking, overloading, scraping or disrupting the Service or its infrastructure.</li>\n<li>Automating the panels, APIs or bots without written permission.</li>\n<li>Abusing refunds, chargebacks, referrals or rewards.</li>\n<li>Harassment, hate speech, discrimination or personal attacks in the community.</li>\n</ul>",
+          "<p>You must also follow Discord's Terms of Service and Community Guidelines while using the server.</p>"
+        ]
+      },
+      {
+        "id": "thirdparty",
+        "title": "9. Third-party offers and deals",
+        "blocks": [
+          "<p>Deals, codes and rewards originate from third parties. We do not own or control them and cannot guarantee their availability, value or continued validity. Restrictions such as minimum spend, expiry, eligibility, location or app version are set by the third party, and it is your responsibility to check them before claiming anything.</p>",
+          "<p>We are not responsible for how a third party treats an account, an order or a code, nor for anything that expires, fails or stops working because a third party changed its rules, stock or systems.</p>"
+        ]
+      },
+      {
+        "id": "rewards",
+        "title": "10. Referrals and rewards",
+        "blocks": [
+          "<p>Referral codes and rewards rely on genuine activity. Buying with your own code, creating accounts to refer yourself, or manipulating the counter is abuse. Rewards gained through abuse can be removed and the account may lose access without refund. Referral links may only be posted where the server rules allow it.</p>"
+        ]
+      },
+      {
+        "id": "ip",
+        "title": "11. Intellectual property and methods",
+        "blocks": [
+          "<p>The modules, code, restock methods, ageing logic, panel designs and documentation are proprietary. You may not copy, resell, publish or leak them. You keep ownership of anything you post; by posting you grant us a non-exclusive licence to display it within the Service.</p>"
+        ]
+      },
+      {
+        "id": "comms",
+        "title": "12. Communications",
+        "blocks": [
+          "<p>We may contact you about your account, purchases, verification, tickets and important service notices through Discord, the site or email. Those messages are part of the Service. Optional updates can be turned off with the self-roles panel.</p>"
+        ]
+      },
+      {
+        "id": "enforcement",
+        "title": "13. Enforcement",
+        "blocks": [
+          "<p>Staff may warn, mute, remove access, suspend, ban or blacklist an account to enforce these terms. These terms are not exhaustive: staff may use reasonable discretion to keep the Service fair and safe. Enforcement decisions are logged and can be reviewed by an owner.</p>"
+        ]
+      },
+      {
+        "id": "security",
+        "title": "14. Account security",
+        "blocks": [
+          "<p>Keep your Discord account and password secure. If you suspect unauthorised access, change your password, revoke sessions and open a ticket immediately. We are not responsible for losses caused by a compromise that was not our fault.</p>"
+        ]
+      },
+      {
+        "id": "disclaimer",
+        "title": "15. No guarantee of results",
+        "blocks": [
+          "<p>Everything in the Service is provided for convenience. We do not guarantee savings, successful sign-ups, accepted orders, delivered rewards or compatibility with any third party. Nothing here is financial, legal or professional advice. You use the Service and anything obtained through it at your own risk.</p>"
+        ]
+      },
+      {
+        "id": "availability",
+        "title": "16. Availability and changes",
+        "blocks": [
+          "<p>We may modify, suspend or discontinue any part of the Service at any time — modules, orderers, mail, themes or features. We are not liable for downtime, interruptions or the removal of a feature. Where a paid period is materially affected, the refund policy applies.</p>"
+        ]
+      },
+      {
+        "id": "liability",
+        "title": "17. Limitation of liability",
+        "blocks": [
+          "<p>To the extent the law allows, we are not liable for indirect, incidental or consequential losses, lost profits, or accounts restricted by a third party. Our total liability for a claim is limited to the amount you paid us for the product in question. Nothing in this section limits liability that cannot lawfully be excluded.</p>"
+        ]
+      },
+      {
+        "id": "consumer",
+        "title": "18. Consumer rights",
+        "blocks": [
+          "<p>Nothing in these terms removes statutory rights you have as a consumer that cannot be excluded. If you are in the United Kingdom, your rights under the Consumer Rights Act 2015 remain in full. Where these terms and your statutory rights conflict, your statutory rights win. See the <a href=\"https://dmrx.lol/refund\">refund policy</a> for how that applies to digital content.</p>"
+        ]
+      },
+      {
+        "id": "disputes",
+        "title": "19. Disputes",
+        "blocks": [
+          "<p>If something goes wrong, contact us first and give us a reasonable chance to fix it. Most issues are resolved in a ticket. If a dispute cannot be resolved informally, it may be handled by the courts of England and Wales.</p>"
+        ]
+      },
+      {
+        "id": "changes",
+        "title": "20. Changes to these terms",
+        "blocks": [
+          "<p>We may update these terms. The date at the top moves when we do, and material changes are announced in Discord where possible. Continuing to use the Service after a change means you accept the revised terms.</p>"
+        ]
+      },
+      {
+        "id": "law",
+        "title": "21. Governing law",
+        "blocks": [
+          "<p>These terms are governed by the laws of England and Wales.</p>",
+          "<p>Questions: <a href=\"mailto:support@dmrx.lol\"><span>support@dmrx.lol</span></a> · <a href=\"https://discord.gg/dmrx\">Discord</a>. See also <a href=\"https://dmrx.lol/privacy\">privacy</a> and <a href=\"https://dmrx.lol/refund\">refunds</a>.</p>"
+        ]
+      }
+    ]
+  },
+  "privacy": {
+    "title": "Privacy policy",
+    "intro": [
+      "<p>Last updated December 2026. What DMRX collects, why, and the rights you have.</p>"
+    ],
+    "sections": [
+      {
+        "id": "who",
+        "title": "1. Who we are",
+        "blocks": [
+          "<p>DMRX is an independent membership service and the data controller for the personal information described here. This policy covers the website (dmrx.lol), the Discord server and bots, the verification portal, mail inboxes and related tools. Contact: <a href=\"mailto:support@dmrx.lol\"><span>support@dmrx.lol</span></a>.</p>"
+        ]
+      },
+      {
+        "id": "collect",
+        "title": "2. What we collect",
+        "blocks": [
+          "<p><strong>From Discord sign-in:</strong> your Discord user id, username and avatar. Verification additionally records the Discord authorisation needed to add you to a backup server later (the <code>guilds.join</code> grant) if you approve that scope.</p>",
+          "<p><strong>Verification record:</strong> when you verify we store a session record containing your IP address, browser user agent, a derived device label, and the coarse browser details your page volunteers — screen size, timezone, language, platform, cores, touch points and referrer host. This exists so an alt cannot ride a real account; it is visible to you on the verification page and to staff in a dispute.</p>",
+          "<p><strong>Account and usage:</strong> your site account details, tier, cooldowns, deliveries (generated payloads), receipts, referral events and ticket records.</p>",
+          "<p><strong>Mail:</strong> inbox addresses you create and the messages delivered to them. Mail is stored so a generator can read a verification code and so you can read it in the panel.</p>",
+          "<p><strong>Payments:</strong> order id, product, amount, currency and payment confirmation. We never receive or store full card details.</p>",
+          "<p><strong>Support:</strong> anything you send in a ticket, DM, email or screenshot.</p>",
+          "<p><strong>Technical:</strong> IP address, device/browser basics and request metadata used for security, rate limiting and abuse prevention.</p>"
+        ]
+      },
+      {
+        "id": "why",
+        "title": "3. Why we use it, and our legal basis",
+        "blocks": [
+          "<p>Under UK GDPR we need a lawful basis for each use.</p>",
+          "<ul>\n<li><strong>Contract</strong> — creating your account, granting your role or tier, delivering a module run, processing a purchase, providing support.</li>\n<li><strong>Legitimate interests</strong> — keeping the Service safe: fraud and alt detection, verification records, rate limits, abuse prevention, backups and service improvement. We keep these proportionate and limited to what the Service needs.</li>\n<li><strong>Legal obligation</strong> — keeping transaction records for tax and accounting.</li>\n<li><strong>Consent</strong> — optional communications such as update pings. You can opt out at any time with the self-roles panel.</li>\n</ul>"
+        ]
+      },
+      {
+        "id": "cookies",
+        "title": "4. Cookies and local storage",
+        "blocks": [
+          "<p>We use only what the Service needs to work. No advertising cookies and no third-party analytics.</p>",
+          "<ul>\n<li><strong>Session cookie</strong> — keeps you signed in for your visit.</li>\n<li><strong>Theme cookie</strong> — remembers your chosen site theme (Elite). Stored on your device and readable before first paint.</li>\n<li><strong>Security cookies</strong> — Cloudflare bot protection and rate limiting.</li>\n<li><strong>Local storage</strong> — small preferences such as the last inbox you opened, and a pending referral code until it is applied.</li>\n</ul>",
+          "<p>You can clear or block these in your browser, but parts of the site will stop working — sign-in and verification in particular.</p>"
+        ]
+      },
+      {
+        "id": "share",
+        "title": "5. Who we share information with",
+        "blocks": [
+          "<ul>\n<li><strong>Discord</strong> — sign-in, role grants, direct messages and the <code>guilds.join</code> add-to-server operation, under Discord's privacy policy.</li>\n<li><strong>Stripe / NowPayments</strong> — payment processing and refunds.</li>\n<li><strong>Cloudflare</strong> — DNS, CDN, bot protection and inbound email routing.</li>\n<li><strong>Supabase</strong> — an optional mirror of account, device and order rows used for reporting.</li>\n<li><strong>Our hosting provider</strong> — stores and serves the Service on our behalf.</li>\n<li><strong>Legal disclosure</strong> — where required by law, or to protect our rights, users or the Service, and to a successor if the Service is transferred.</li>\n</ul>",
+          "<p>We do not sell, rent or trade personal information.</p>"
+        ]
+      },
+      {
+        "id": "keep",
+        "title": "6. How long we keep it",
+        "blocks": [
+          "<ul>\n<li>Account data — while the account is active, then for a reasonable period for disputes and backups.</li>\n<li>Order and payment records — up to six years where tax law requires it.</li>\n<li>Verification records — kept while the grant exists; deleting or revoking the grant removes your pullability.</li>\n<li>Mail — inboxes and messages are kept while the inbox exists; routine retention clears old mail.</li>\n<li>Tickets and security logs — a reasonable period, then deleted or anonymised.</li>\n</ul>"
+        ]
+      },
+      {
+        "id": "rights",
+        "title": "7. Your rights",
+        "blocks": [
+          "<p>Under UK GDPR you can ask to access, correct, delete, restrict or port your data, object to processing based on legitimate interests, and withdraw consent where consent is the basis. Some rights apply only in certain circumstances.</p>",
+          "<p>Email <a href=\"mailto:support@dmrx.lol\"><span>support@dmrx.lol</span></a> or open a ticket. We may need to verify your identity first and will respond within the time the law requires. If we refuse a request, you can ask us to reconsider.</p>"
+        ]
+      },
+      {
+        "id": "children",
+        "title": "8. Children",
+        "blocks": [
+          "<p>The Service is for users aged 13 and over. We do not knowingly collect data from children under 13. If you believe a child has provided information, contact us and we will delete it.</p>"
+        ]
+      },
+      {
+        "id": "security",
+        "title": "9. Security",
+        "blocks": [
+          "<p>We use access controls, encrypted transport, hashed inbox tokens, hashed API keys and bot protection. No system is perfectly secure, but we take reasonable steps and limit access to what staff need. If a breach affects your data, we will notify you where required.</p>"
+        ]
+      },
+      {
+        "id": "transfers",
+        "title": "10. International transfers",
+        "blocks": [
+          "<p>Some providers (Discord, Cloudflare, Stripe, Supabase) may process data outside the UK. Where that happens we rely on an adequacy decision or appropriate safeguards such as the UK International Data Transfer Agreement or Standard Contractual Clauses.</p>"
+        ]
+      },
+      {
+        "id": "complaints",
+        "title": "11. Complaints",
+        "blocks": [
+          "<p>Contact us first so we can try to fix it. If you are not satisfied, you can complain to the UK Information Commissioner's Office at <a>ico.org.uk</a>.</p>"
+        ]
+      },
+      {
+        "id": "changes",
+        "title": "12. Changes to this policy",
+        "blocks": [
+          "<p>We may update this policy. The date at the top changes and material updates are announced where possible. Continuing to use the Service after a change means you accept the updated policy.</p>",
+          "<p>Privacy questions: <a href=\"mailto:support@dmrx.lol\"><span>support@dmrx.lol</span></a> · <a href=\"https://discord.gg/dmrx\">Discord</a>. See also <a href=\"https://dmrx.lol/terms\">terms</a> and <a href=\"https://dmrx.lol/refund\">refunds</a>.</p>"
+        ]
+      }
+    ]
+  },
+  "refund": {
+    "title": "Refund policy",
+    "intro": [
+      "<p>Last updated December 2026. When you are entitled to a refund, and how faults are handled.</p>"
+    ],
+    "sections": [
+      {
+        "id": "overview",
+        "title": "1. Overview",
+        "blocks": [
+          "<p>Every DMRX purchase is a one-off payment for a fixed period — Pro is £4.99 for 30 days, Elite £7.99 for 30 days. There is no subscription and nothing renews automatically. Each purchase is a standalone transaction processed by Stripe or NowPayments.</p>",
+          "<p>Whether a refund is due depends mainly on whether the service has been used. If something we sold you does not work, or we could not deliver it, we will put it right — normally through a support ticket. Your statutory rights always apply and are set out in section 9.</p>"
+        ]
+      },
+      {
+        "id": "faults",
+        "title": "2. Faults and delivery problems",
+        "blocks": [
+          "<p>Open a ticket in <a href=\"https://discord.gg/dmrx\">Discord</a> and describe what happened. This covers:</p>",
+          "<ul>\n<li><strong>Tier not applied</strong> — payment went through but the Pro or Elite role never landed. Almost always our end; we apply it or refund it.</li>\n<li><strong>Paid twice or charged in error</strong> — we refund the extra charge.</li>\n<li><strong>A module that cannot run at all</strong> — if a paid feature is broken on our side for your whole period and we cannot fix it, we refund the affected purchase pro rata or in full.</li>\n<li><strong>Orderer failure</strong> — where a paid order could not be attempted because of our system, not the third party.</li>\n</ul>",
+          "<p>We may ask for your order id, the Discord account used and a screenshot so we can verify quickly.</p>"
+        ]
+      },
+      {
+        "id": "unused",
+        "title": "3. Unused purchases",
+        "blocks": [
+          "<p>If you buy Pro or Elite and change your mind, you can request a refund only if you have not used the service at all — meaning no module run, no generated account, inbox or code, and no orderer run. Once any paid feature has been used, the digital content has been supplied and the purchase is non-refundable, even if you later stop using it.</p>",
+          "<p>Example: run one module today and the purchase counts as used; asking for a refund tomorrow because you no longer want the tier is not available.</p>"
+        ]
+      },
+      {
+        "id": "request",
+        "title": "4. How to request a refund",
+        "blocks": [
+          "<p>The fastest route is a ticket in the Discord server. Include your order id, what went wrong, and any screenshots. You can also email <a href=\"mailto:support@dmrx.lol\"><span>support@dmrx.lol</span></a>. Refund requests are usually answered within 48 hours.</p>"
+        ]
+      },
+      {
+        "id": "paid",
+        "title": "5. How refunds are paid",
+        "blocks": [
+          "<p>Approved refunds go back to the original payment method — card through Stripe, crypto through NowPayments where the provider supports it. We submit the refund promptly; how long it takes to appear depends on your bank or provider, typically 3–5 business days for cards.</p>"
+        ]
+      },
+      {
+        "id": "not",
+        "title": "6. When we do not refund",
+        "blocks": [
+          "<p>Subject to your statutory rights, we will not usually refund where:</p>",
+          "<ul>\n<li>the service or any module has already been used;</li>\n<li>you changed your mind after using it;</li>\n<li>the problem is user error — wrong input, an ineligible account, a third-party region or app restriction;</li>\n<li>a third party changed, withdrew or expired a deal, offer or code after purchase;</li>\n<li>a third-party platform banned or restricted an account you created;</li>\n<li>you did not read the requirements shown for that module or offer;</li>\n<li>there is evidence of refund abuse or a repeated pattern of claims.</li>\n</ul>"
+        ]
+      },
+      {
+        "id": "replace",
+        "title": "7. Replacements",
+        "blocks": [
+          "<p>Where something was faulty or could not be delivered because of our stock or a technical issue, a working replacement may be offered first. You can accept it or ask for the refund instead. Accepting a replacement does not remove your right to a refund if the replacement is also faulty.</p>"
+        ]
+      },
+      {
+        "id": "chargebacks",
+        "title": "8. Chargebacks and payment disputes",
+        "blocks": [
+          "<p>Talk to us first. Opening a chargeback or dispute without contacting us and giving us a chance to fix it will result in a permanent ban from the Service, and any access tied to the account may be suspended while the dispute is open. We keep delivery and usage records and may share them with the payment provider or your bank to answer a dispute.</p>"
+        ]
+      },
+      {
+        "id": "rights",
+        "title": "9. Your consumer rights",
+        "blocks": [
+          "<p>Nothing in this policy limits rights you have under law that cannot be excluded. If you are a consumer in the United Kingdom, your rights under the Consumer Rights Act 2015 apply in full. Digital content must be as described, of satisfactory quality and fit for purpose; where it is not, you may be entitled to a repair, replacement or refund. Where this policy and your statutory rights conflict, your statutory rights take precedence.</p>"
+        ]
+      },
+      {
+        "id": "changes",
+        "title": "10. Changes to this policy",
+        "blocks": [
+          "<p>We may update this policy. Changes take effect when posted and the date at the top moves. Continuing to use the Service after a change means you accept the updated policy.</p>",
+          "<p>Refund questions: <a href=\"mailto:support@dmrx.lol\"><span>support@dmrx.lol</span></a> · <a href=\"https://discord.gg/dmrx\">Discord</a>. See also <a href=\"https://dmrx.lol/terms\">terms</a> and <a href=\"https://dmrx.lol/privacy\">privacy</a>.</p>"
+        ]
+      }
+    ]
+  }
+}

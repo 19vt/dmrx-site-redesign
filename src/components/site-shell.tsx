@@ -26,15 +26,15 @@ export function SiteHeader() {
           <Link to="/modules" activeProps={{ className: "active" }}>
             Modules
           </Link>
-          <Link to="/" hash="pricing" activeProps={{ className: "" }}>
+          <Link to="/pricing" activeProps={{ className: "active" }}>
             Pricing
           </Link>
-          <Link to="/" hash="faq" activeProps={{ className: "" }}>
+          <Link to="/faq" activeProps={{ className: "active" }}>
             FAQ
           </Link>
-          <a href="https://discord.gg/dmrx" target="_blank" rel="noreferrer">
-            Community <ArrowUpRight size={12} />
-          </a>
+          <Link to="/community" activeProps={{ className: "active" }}>
+            Community
+          </Link>
         </div>
         <a className="button primary nav-cta" href="https://dmrx.lol/account">
           Open dashboard{" "}
@@ -69,10 +69,11 @@ export function SiteFooter() {
       <div className="footer-bottom">
         <span>© 2026 dmrx. All rights reserved.</span>
         <div>
-          <a href="https://dmrx.lol/docs">Docs</a>
-          <a href="https://dmrx.lol/terms">Terms</a>
-          <a href="https://dmrx.lol/privacy">Privacy</a>
-          <a href="https://dmrx.lol/refund">Refunds</a>
+          <Link to="/docs">Docs</Link>
+          <Link to="/status">Availability</Link>
+          <Link to="/terms">Terms</Link>
+          <Link to="/privacy">Privacy</Link>
+          <Link to="/refund">Refunds</Link>
           <a href="https://discord.gg/dmrx">
             Discord <ArrowUpRight size={12} />
           </a>

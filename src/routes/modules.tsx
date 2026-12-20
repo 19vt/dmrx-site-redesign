@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight, Search, ArrowRight } from "lucide-react";
 import { filterServices } from "@/lib/catalogue";
 import { ServiceIcon } from "@/components/service-icon";
@@ -67,9 +67,9 @@ function Modules() {
       </div>
       <div className="catalogue-note">
         <span>{items.length} services</span>
-        <a href="https://dmrx.lol/status">
+        <Link to="/status">
           <i /> Check live availability <ArrowUpRight size={13} />
-        </a>
+        </Link>
       </div>
       <div className="catalogue-grid">
         {items.map((service) => (
