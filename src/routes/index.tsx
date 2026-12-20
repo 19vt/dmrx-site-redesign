@@ -12,7 +12,7 @@ import {
   Mail,
   ShoppingBag,
 } from "lucide-react";
-import orbit from "@/assets/dmrx-orbit.png.asset.json";
+import orbit from "@/assets/dmrx-orbit-purple.png.asset.json";
 import { ServiceIcon } from "@/components/service-icon";
 import { services } from "@/lib/catalogue";
 export const Route = createFileRoute("/")({
@@ -102,7 +102,7 @@ function Home() {
           <img
             className="orbit-image"
             src={orbit.url}
-            alt="Interlocking chrome rings with an electric lime orbit"
+            alt="Interlocking chrome rings with a violet purple orbit"
             fetchPriority="high"
           />
           <div className="orbit-label label-top">
